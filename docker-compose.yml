@@ -21,7 +21,7 @@ services:
     networks:
       - jenkins       #same network to reach DinD
     environment:
-      - DOCKER_HOST=tcp://dind:2376 #point jenkins to DinD host
+      - DOCKER_HOST=tcp://docker:2376 #point jenkins to DinD host
       - DOCKER_CERT_PATH=/certs/client  #path to Docker client certs
       - DOCKER_TLS_VERIFY=1 #enforce TLS verification
     volumes:
