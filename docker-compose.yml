@@ -12,7 +12,9 @@ services:
     volumes:
       - docker-certs-ca:/certs/ca    #volume for certificate authority
       - docker-certs-client:/certs/client   #volume for client certificates
-      - jenkins-data:/var/jenkins_home  #share jenkins data volume
+      - jenkins-data:/var/jenkins_home
+    ports:
+      - 2376:2376
   
   jenkins:
     image: jenkins/jenkins:lts-jdk17 #jenkins image with java 17
@@ -28,11 +30,12 @@ services:
       - docker-certs-client:/certs/client:ro
       - jenkins-data:/var/jenkins_home
       - /usr/bin/docker:/usr/bin/docker
+      
     ports:
       - 8080:8080 #jenkins UI 
       - 50000:50000
 networks:
-  jenkins:  #custom network
+  jenkins: {} #custom network
 volumes:
   docker-certs-ca:  #stores docker certificates
   docker-certs-client:  #stores docker client certs
