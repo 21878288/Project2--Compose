@@ -2,19 +2,19 @@ services:
   dind:       #first service: Docker-in-Docker
     image: docker:dind    #use official Docker-in-Docker image
     privileged: true  
-    user: root
+    user: root  #run container as root
     networks:
-      jenkins:
+      jenkins:  #custom network called jenkins
         aliases:
-          - docker     #custom network called jenkins
+          - docker     
     environment:
       - DOCKER_TLS_CERTDIR=/certs #Enable TLS certificates for secure Docker communication
     volumes:
-      - docker-certs-ca:/certs/ca    #volume for certificate authority
+      - docker-certs-ca:/certs/ca    #volume for storing certificate authority files
       - docker-certs-client:/certs/client   #volume for client certificates
-      - jenkins-data:/var/jenkins_home
+      - jenkins-data:/var/jenkins_home   #stores Jenkins configurations, plugins and job data
     ports:
-      - 2376:2376
+      - 2376:2376 #expose port for docker TLS communication
   
   jenkins:
     image: jenkins/jenkins:lts-jdk17 #jenkins image with java 17
@@ -29,7 +29,7 @@ services:
     volumes:
       - docker-certs-client:/certs/client:ro
       - jenkins-data:/var/jenkins_home
-      - /usr/bin/docker:/usr/bin/docker
+      - /usr/bin/docker:/usr/bin/docker #Docker CLI binary- mounts CLI from host machine to jenkins container
       
     ports:
       - 8080:8080 #jenkins UI 
